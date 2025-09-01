@@ -39,7 +39,8 @@ class BoxWithCountingRule(BoxWithMemo):
     def rule(self, box) -> None:
         """This method sets all boxes which meet the requirements of the rule to the appropriate validity value."""
         if box in self.boxes:
-            box.validity = self.rule_bool
+            return self.rule_bool
+        return "Unknown"
 
     def get_boxes(self, boxes: list[BoxWithMemo], index: int) -> None:
         """This method finds the appropriate boxes which meet the criteria in the box finder function.
@@ -92,7 +93,7 @@ boxes = [
     BoxWithMemo("blue", "sun", "green", "The true treasure of the trove is not in the house."),
     BoxWithCountingRule("white", "waves", "red", "The previous box in this room contained a true statement.", rule_bool=True, box_finder_function=get_previous_box),
     BoxWithMemo("white", "waves", "green", "Two realms have the same colour banner."),
-    BoxWithRule("black", "moon", "green", "Boxes marked with moon always contain false statements.", rule=lambda x: "False" if x.symbol == "False" else "Unkown"),
+    BoxWithRule("black", "moon", "green", "Boxes marked with moon always contain false statements.", rule=lambda x: "False" if x.symbol == "False" else "Unknown"),
     BoxWithMemo("white", "waves", "red", "The true treasure of the trove is not in this room."),
     BoxWithRule("black", "sun", "blue", "All boxes marked with sun contain true statements.", rule=lambda x: "True" if x.symbol == "sun" else "Unknown"),
     BoxWithRule("blue", "moon", "green", "Pink boxes with moon always contain false statements.", rule=lambda x: "False" if x.symbol == "moon" and x.box_colour == "pink" else "Unknown"),
@@ -100,17 +101,17 @@ boxes = [
     BoxWithCountingRule("pink", "waves", "red", "The previous box in this room contained a true statement.", rule_bool=True, box_finder_function=get_previous_box),
     BoxWithMemo("black", "sun", "green", "You need a key to obtain the true treasure of the trove."),
     BoxWithRule("blue", "moon", "blue", "Blue boxes marked by waves contain false statements.", rule=lambda x: "False" if x.symbol == "waves" and x.box_colour == "blue" else "Unknown"),
-    BoxWithRule("white", "waves", "red", "Green statements in blue boxes are sometimes false statements.", call_condition=False,rule=lambda x: "True" if x.box_colour == "blue" and x.memo_colour == "green" else "unknown"), # This is an annoying statement so we have to set the call_condition to be False and change the statements to be inverted,
+    BoxWithRule("white", "waves", "red", "Green statements in blue boxes are sometimes false statements.", call_condition=False,rule=lambda x: "True" if x.box_colour == "blue" and x.memo_colour == "green" else "Unknown"), # This is an annoying statement so we have to set the call_condition to be False and change the statements to be inverted,
     BoxWithMemo("blue", "moon", "green", "Fenn Aries borders a poetic realm."),
     BoxWithMemo("white", "waves", "green", "It never rains in Arch Aries."),
-    BoxWithRule("white", "sun", "blue", "green memos in pink boxes are always false.", rule=lambda x: "False" if x.box_colour == "pink" and x.memo_colour == "green" else "Unkown"),
+    BoxWithRule("white", "sun", "blue", "green memos in pink boxes are always false.", rule=lambda x: "False" if x.box_colour == "pink" and x.memo_colour == "green" else "Unknown"),
     BoxWithMemo("pink", "moon", "green", "You have seen all of the memos in this room."),
     BoxWithCountingRule("blue", "sun", "blue", "The next four boxes marked by moon contain false statements.", rule_bool=False, box_finder_function=GetNextNCriteria(4)),
     BoxWithRule("pink", "waves", "green", "Red statements in blue boxes are always true.", handwritten=True, rule=lambda x: "true" if x.box_colour == "blue" and x.memo_colour == "red" else "Unknown"),
     BoxWithRule("black", "sun", "blue", "Handwritten green memos are always false but would be true if you changed one colour in the text.", rule=lambda x: "False" if x.handwritten and x.memo_colour == "green" else "Unknown"), # this is a rule but it's complicated so I'll handle it differently
     BoxWithCountingRule("white", "waves", "green", "The next three green memos in this room will all be true.", rule_bool=True, box_finder_function=GetNextNCriteria(3, lambda x: x.memo_colour == "green")),
     BoxWithMemo("black", "moon", "green", "As you have always expected there is more to the den than meets the eye."),
-    BoxWithMemo("white", "sun", "blue", "The infinity symbol is used to denote the unknown, death, and the number 8."),
+    BoxWithMemo("white", "sun", "blue", "The infinity symbol is used to denote the Unknown, death, and the number 8."),
     BoxWithMemo("white", "moon", "green", "There are three memos with false statements in the clocktower."),
     BoxWithMemo("pink", "waves", "green", "The true treasure of the trove is in the house."),
     BoxWithMemo("pink", "waves", "red", "No realm is spiritual."),
